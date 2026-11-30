@@ -3,12 +3,28 @@ package com.example.pz_19_bd_omel;
 public class User {
     private String Name, State;
     private int Age;
-
-    public String getName() {
-        return Name;
+    private int StateSignal;
+    public int getStateSignal() {
+        return StateSignal;
     }
-
-    public void setName(String name) {
+    public void setStateSignal(int stateSignal) {
+        StateSignal = stateSignal;
+    }
+    public User(String name, String state, int age, int stateSignal) {
         Name = name;
+        State = state;
+        Age = age;
+        StateSignal = stateSignal;
     }
+
+    public String getName() { return Name; }
+    public void setName(String name) { Name = name; }
+
+    public String getState() { return State; }
+    public void setState(String state) { State = state; }
+
+    public int getAge() { return Age; }
+    public void setAge(int age) { Age = age;}
+
 }
+
