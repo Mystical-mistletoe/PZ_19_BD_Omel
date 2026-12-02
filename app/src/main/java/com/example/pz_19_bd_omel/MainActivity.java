@@ -1,7 +1,11 @@
 package com.example.pz_19_bd_omel;
 
+import static com.example.pz_19_bd_omel.UserStaticInfo.POSITION;
+import static com.example.pz_19_bd_omel.UserStaticInfo.users;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,26 +17,29 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import kotlin.Suppress;
-
 public class MainActivity extends AppCompatActivity {
 
     Context context;
     LayoutInflater layoutInflater;
     ListView listView;
-    List<User> users = new ArrayList<>();
-    UserListAdapter userListAdapter;
+
+    static UserListAdapter userListAdapter;
     FrameLayout UserPanel;
-    TextView NameTextView, StateTextView,AgeTextView;
+    int positionActiveUser;
+    static TextView NameTextView;
+    static TextView StateTextView;
+    static TextView AgeTextView;
+
+    public static void UpdateListAndUserPanel(User user) {
+        userListAdapter.notifyDataSetChanged();
+        InitPanel(user);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        AddUsersInList();
+        new UserStaticInfo();
         Init();
     }
 
@@ -58,6 +65,14 @@ public class MainActivity extends AppCompatActivity {
         users.add(new User("Иван", "Я устал", 19, 1));
         users.add(new User("Иван", "Я устал", 19, 2));
     }
+
+    public void GoToUserProfile(int position)
+    {
+        //намерение открыть UserActivity
+        Intent intent = new Intent(context,UserActivity.class);
+        intent.putExtra(POSITION, position);
+        startActivity(intent);
+    }
     public void BackToList(View view) {
         UserVisibility(false);
     }
@@ -67,10 +82,14 @@ public class MainActivity extends AppCompatActivity {
         else
             UserPanel.setVisibility(View.GONE);
     }
-    private void InitPanel(User item) {
+    private static void InitPanel(User item) {
         NameTextView.setText(item.getName());
         StateTextView.setText(item.getState());
         AgeTextView.setText(String.valueOf(item.getAge()));
+    }
+    public void EditUser(View view)
+    {
+        GoToUserProfile(positionActiveUser);
     }
 
     private class UserListAdapter extends BaseAdapter {
@@ -119,11 +138,11 @@ public class MainActivity extends AppCompatActivity {
 
             // Обработка клика по элементу списка
             currentView.setOnClickListener(v -> {
+                positionActiveUser = position;
                 InitPanel(getItem(position));
                 UserVisibility(true);
             });
-
-            return currentView;
+                return currentView;
         }
     }
 }
