@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974365176485",
+    "project_id": "pz-19-bd-omel",
+    "storage_bucket": "pz-19-bd-omel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974365176485:android:868f5a54ee3e8d349bd34c",
+        "android_client_info": {
+          "package_name": "com.example.pz_19_bd_omel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfeRzt7wVsRMjWhOOyjJijYqa1Jr_oWEg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

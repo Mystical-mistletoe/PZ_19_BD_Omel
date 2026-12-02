@@ -19,21 +19,18 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
+    //ListView
+    ListView listView;
+    //контекст
     Context context;
     LayoutInflater layoutInflater;
-    ListView listView;
-
+    //адаптер для отображения
     static UserListAdapter userListAdapter;
+    //Панель профиля пользователя
     FrameLayout UserPanel;
-    int positionActiveUser;
-    static TextView NameTextView;
-    static TextView StateTextView;
-    static TextView AgeTextView;
+    static TextView NameTextView, StateTextView, AgeTextView;
 
-    public static void UpdateListAndUserPanel(User user) {
-        userListAdapter.notifyDataSetChanged();
-        InitPanel(user);
-    }
+    int positionActiveUser;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,55 +41,60 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void Init() {
+        //инициализируем UserPanel
         UserPanel = findViewById(R.id.userPanel);
         NameTextView = findViewById(R.id.NameTextView);
         StateTextView = findViewById(R.id.StateTextView);
         AgeTextView = findViewById(R.id.AgeTextView);
-
+        //получаем ListView
         listView = findViewById(R.id.listView);
+        //инициализируем контекст
         context = this;
+        //инициализируем LayoutInflater
         layoutInflater = LayoutInflater.from(context);
-
-        users.add(new User("Иван", "Я устал", 19, 0));
-
-        UserListAdapter userListAdapter = new UserListAdapter();
-        listView.setAdapter(userListAdapter);
+        //инициализируем адаптер
         userListAdapter = new UserListAdapter();
+        //устанавливаем адаптер
         listView.setAdapter(userListAdapter);
     }
-    private void AddUsersInList() {
-        users.add(new User("Иван", "Я устал", 19, 1));
-        users.add(new User("Иван", "Я устал", 19, 1));
-        users.add(new User("Иван", "Я устал", 19, 2));
-    }
 
-    public void GoToUserProfile(int position)
-    {
-        //намерение открыть UserActivity
-        Intent intent = new Intent(context,UserActivity.class);
-        intent.putExtra(POSITION, position);
-        startActivity(intent);
-    }
     public void BackToList(View view) {
         UserVisibility(false);
     }
+
     private void UserVisibility(boolean visible) {
-        if(visible)
+        if (visible)
             UserPanel.setVisibility(View.VISIBLE);
         else
             UserPanel.setVisibility(View.GONE);
     }
+
+    public void EditUser(View view) {
+        GoToUserProfile(positionActiveUser);
+    }
+
+    public void GoToUserProfile(int position) {
+        //Намерение открытия UserActivity
+        Intent intent = new Intent(context, UserActivity.class);
+        //Передаём в активность позицию элемента списка
+        intent.putExtra(POSITION, position);
+        startActivity(intent);
+    }
+
+    public static void UpdateListAndUserPanel(User user) {
+        //обновление ListView
+        userListAdapter.notifyDataSetChanged();
+        InitPanel(user);
+    }
+
     private static void InitPanel(User item) {
         NameTextView.setText(item.getName());
         StateTextView.setText(item.getState());
         AgeTextView.setText(String.valueOf(item.getAge()));
     }
-    public void EditUser(View view)
-    {
-        GoToUserProfile(positionActiveUser);
-    }
 
     private class UserListAdapter extends BaseAdapter {
+
         @Override
         public int getCount() {
             return users.size();
@@ -111,18 +113,20 @@ public class MainActivity extends AppCompatActivity {
         @SuppressLint("ViewHolder")
         @Override
         public View getView(final int position, View currentView, ViewGroup parent) {
+            //пользователь из списка
             User currentUser = getItem(position);
+            //"наполняем" view разметкой "item_user"
             currentView = layoutInflater.inflate(R.layout.item_user, parent, false);
 
+            //получим NameTextView из currentView(который содержит R.layout.item_user)
             TextView nameView = currentView.findViewById(R.id.NameTextView);
+            //получим StateTextView из currentView(который содержит R.layout.item_user)
             TextView stateView = currentView.findViewById(R.id.StateTextView);
 
-
-            //получем StateRound из currentView(который содержит R.layout.item_user)
+            //получим StateRound из currentView(который содержит R.layout.item_user)
             FrameLayout StateRound = currentView.findViewById(R.id.StateRound);
             //установка отображения статуса сигнала
-            switch (currentUser.getStateSignal())
-            {
+            switch (currentUser.getStateSignal()) {
                 case 0:
                     StateRound.setBackgroundResource(R.drawable.back_offline);
                     break;
@@ -133,16 +137,22 @@ public class MainActivity extends AppCompatActivity {
                     StateRound.setBackgroundResource(R.drawable.back_departed);
                     break;
             }
+
+            //устанавливаем нужный текст
             nameView.setText(currentUser.getName());
             stateView.setText(currentUser.getState());
 
-            // Обработка клика по элементу списка
-            currentView.setOnClickListener(v -> {
-                positionActiveUser = position;
-                InitPanel(getItem(position));
-                UserVisibility(true);
+            //назначаем событие при клике
+            currentView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    positionActiveUser = position;
+                    InitPanel(getItem(position));
+                    UserVisibility(true);
+                }
             });
-                return currentView;
+            //возвращаем отображаемый элемент списка
+            return currentView;
         }
     }
 }

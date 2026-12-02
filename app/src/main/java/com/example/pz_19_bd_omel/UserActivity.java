@@ -1,5 +1,6 @@
 package com.example.pz_19_bd_omel;
 
+import static com.example.pz_19_bd_omel.Transform.parseIntOrDefault;
 import static com.example.pz_19_bd_omel.UserStaticInfo.POSITION;
 import static com.example.pz_19_bd_omel.UserStaticInfo.users;
 
@@ -41,18 +42,15 @@ public class UserActivity extends AppCompatActivity {
     }
 
     public void Save(View view) {
-        // Изменяем параметры пользователя
+        //изменяем параметры пользователя
         activeUser.setName(NameTextView.getText().toString());
         activeUser.setState(StateTextView.getText().toString());
         String age = AgeTextView.getText().toString();
-        try {
-            activeUser.setAge(Integer.parseInt(age));
-        }
-        catch (Exception NumberFormatException)
-        {
-            activeUser.setAge(activeUser.getAge());
-        }
+
+        activeUser.setAge(parseIntOrDefault(age, activeUser.getAge()));
+        //обновляем список
         MainActivity.UpdateListAndUserPanel(activeUser);
+        //закрываем активность
         finish();
     }
 }
