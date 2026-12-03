@@ -17,9 +17,7 @@ public class UserStaticInfo {
     public final static String POSITION = "position";
     public UserStaticInfo() {
         // Конструктор наполняет список, если он пуст
-        if (users.size() == 0) {
-            AddUsersInList();
-        }
+        //if (users.size() == 0) {AddUsersInList();}
     }
     private void AddUsersInList()
     {

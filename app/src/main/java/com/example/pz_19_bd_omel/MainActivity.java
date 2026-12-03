@@ -15,8 +15,15 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -61,6 +68,41 @@ public class MainActivity extends AppCompatActivity {
         buttonOpenChat.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, ChatActivity.class);
             startActivity(intent);
+        });
+
+        //добавление
+        context = this;
+        layoutInflater = LayoutInflater.from(context);
+        listView = findViewById(R.id.listView);
+        userListAdapter = new UserListAdapter();
+        listView.setAdapter(userListAdapter);
+        DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("UsersProfileInfo");
+        usersRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                // Очищаем старый список (убираем "Иванов")
+                UserStaticInfo.users.clear();
+
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    String id = child.getKey();
+                    String name = child.child("name").getValue(String.class);
+                    String state = child.child("state").getValue(String.class);
+                    Integer age = child.child("age").getValue(Integer.class);
+
+                    // Если поля есть — добавляем
+                    if (name != null && state != null && age != null) {
+                        User user = new User(name, state, age, 1);
+                        UserStaticInfo.users.add(user);
+                    }
+                }
+                // Обновляем список на экране
+                userListAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                Toast.makeText(MainActivity.this, "Ошибка загрузки: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
