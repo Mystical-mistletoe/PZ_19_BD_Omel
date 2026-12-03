@@ -3,12 +3,14 @@ package com.example.pz_19_bd_omel;
 import static com.example.pz_19_bd_omel.Transform.APP_PREFERENCES;
 import static com.example.pz_19_bd_omel.Transform.StringNoNull;
 import static com.example.pz_19_bd_omel.Transform.Vibrate;
+import static com.example.pz_19_bd_omel.Transform.saveUser;
 import static com.example.pz_19_bd_omel.UserStaticInfo.LOGIN;
 import static com.example.pz_19_bd_omel.UserStaticInfo.PASSWORD;
 import static com.example.pz_19_bd_omel.UserStaticInfo.PROFILE_ID;
 import static com.example.pz_19_bd_omel.UserStaticInfo.USERS_SIGN_IN_INFO;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Vibrator;
@@ -58,11 +60,13 @@ public class SignActivity extends AppCompatActivity {
     }
     // Метод проверки сохраненных данных
     private void CheckSignInInfo() {
-        SharedPreferences sp = getSharedPreferences(APP_PREFERENCES, Context.MODE_PRIVATE);
+        SharedPreferences sp = getSharedPreferences(APP_PREFERENCES,
+                Context.MODE_PRIVATE);
         String login = sp.getString(LOGIN, "");
         String password = sp.getString(PASSWORD, "");
         LoginTextView.setText(login);
         PasswordTextView.setText(password);
+        SignIn(LoginTextView);
     }
     private void Init() {
         TabHost tabHost = findViewById(R.id.tabHost);
@@ -147,7 +151,7 @@ public class SignActivity extends AppCompatActivity {
                                 .setValue(getNewName());
                         database.getReference(USERS_PROFILE_INFO).child(id).child(STATE)
                                 .setValue(getNewState());
-                        goNext(id);
+                        goNext(id, login, getNewPassword());
                     }
                     else {
                         Toast.makeText(SignActivity.this,
@@ -185,7 +189,7 @@ public class SignActivity extends AppCompatActivity {
                     {
                         if(value.toString().equals(getPassword()))
                         {
-                            goNext(dataSnapshot.child(login).child(PROFILE_ID).getValue().toString());
+                            goNext(dataSnapshot.child(PROFILE_ID).toString(), login, getPassword());
                         }
                         else CantSignIn();
                     }
@@ -209,5 +213,14 @@ public class SignActivity extends AppCompatActivity {
                 getResources().getText(R.string.CantSignInMessage),
                 Toast.LENGTH_SHORT).show();
     }
-    private void goNext(String profileId) { UserStaticInfo.profileId = profileId; }
+    private void goNext(String profileId, String login, String password) {
+
+        saveUser(getSharedPreferences(APP_PREFERENCES, Context.MODE_PRIVATE)
+                , login, password);
+        UserStaticInfo.profileId = profileId;
+        // к LoadedUserDataActivity
+        Intent intent = new Intent(this, LoadedUserDataActivity.class);
+        startActivity(intent);
+        finish();
+    }
 }
