@@ -6,10 +6,12 @@ import static com.example.pz_19_bd_omel.UserStaticInfo.PASSWORD;
 import static com.example.pz_19_bd_omel.UserStaticInfo.PROFILE_ID;
 import static com.example.pz_19_bd_omel.UserStaticInfo.USERS_SIGN_IN_INFO;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.os.Vibrator;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TabHost;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -28,9 +30,19 @@ import com.google.firebase.database.ValueEventListener;
 
 public class SignActivity extends AppCompatActivity {
     private EditText LoginTextView, PasswordTextView;
+    private EditText NewLoginTextView, NewPasswordTextView, NewAgeTextView,
+            NewNameTextView, NewStateTextView;
     private String getLogin() {
         return LoginTextView.getText().toString();
     }
+    FirebaseDatabase database = FirebaseDatabase.getInstance();
+    private static final String USERS_SIGN_IN_INFO = "UsersSignInInfo";
+    private static final String USERS_PROFILE_INFO = "UsersProfileInfo";
+    private static final String PASSWORD = "password";
+    private static final String PROFILE_ID = "profileId";
+    private static final String AGE = "age";
+    private static final String NAME = "name";
+    private static final String STATE = "state";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -38,8 +50,82 @@ public class SignActivity extends AppCompatActivity {
         Init();
     }
     private void Init() {
+        TabHost tabHost = findViewById(R.id.tabHost);
+        tabHost.setup();
+
+        TabHost.TabSpec tabSpec = tabHost.newTabSpec("tag1");
+
+        //вкладка вход
+        tabSpec.setContent(R.id.tabSignIn);
+        tabSpec.setIndicator("Вход");
+
+        //добавляем в панель вкладок
+        tabHost.addTab(tabSpec);
+
+        //вкладка регистрация
+        tabSpec = tabHost.newTabSpec("tag2");
+        tabSpec.setContent(R.id.tabSignUp);
+        tabSpec.setIndicator("Регистрация");
+        tabHost.addTab(tabSpec);
+
+        tabHost.setCurrentTab(0);
+
         LoginTextView = findViewById(R.id.LoginTextView);
         PasswordTextView = findViewById(R.id.PasswordTextView);
+
+        NewLoginTextView = findViewById(R.id.NewLoginTextView);
+        NewPasswordTextView = findViewById(R.id.NewPasswordTextView);
+        NewAgeTextView = findViewById(R.id.NewAgeTextView);
+        NewNameTextView = findViewById(R.id.NewNameTextView);
+        NewStateTextView = findViewById(R.id.NewStateTextView);
+    }
+
+    private String getNewLogin() { return NewLoginTextView.getText().toString(); }
+    private String getNewPassword() { return NewPasswordTextView.getText().toString(); }
+    private String getNewName() { return NewNameTextView.getText().toString(); }
+    private String getNewState() { return NewStateTextView.getText().toString(); }
+    private int getNewAge() { return Transform.parseIntOrDefault(NewAgeTextView.getText()
+            .toString(), 0); }
+
+
+    private boolean StringNoNull(String text) {
+        return text != null && !text.trim().isEmpty();
+    }
+    private void Vibrate(Context context) {
+        Vibrator v = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+        if (v != null) {
+            v.vibrate(500);
+        }
+    }
+    public void SignUp(View view) {
+        if (StringNoNull(getNewLogin()) && StringNoNull(getNewPassword()) &&
+                StringNoNull(getNewName()) && StringNoNull(getNewState())) {
+
+            FirebaseDatabase database = FirebaseDatabase.getInstance();
+
+            String id = database.getReference(USERS_PROFILE_INFO).push().getKey();
+            String login = getNewLogin();
+
+            database.getReference(USERS_SIGN_IN_INFO).child(login).child(PASSWORD)
+                    .setValue(getNewPassword());
+            database.getReference(USERS_SIGN_IN_INFO).child(login).child(PROFILE_ID)
+                    .setValue(id);
+
+            database.getReference(USERS_PROFILE_INFO).child(id).child(AGE).
+                    setValue(getNewAge());
+            database.getReference(USERS_PROFILE_INFO).child(id).child(NAME)
+                    .setValue(getNewName());
+            database.getReference(USERS_PROFILE_INFO).child(id).child(STATE)
+                    .setValue(getNewState());
+
+            goNext(id);
+        }
+        else {
+            Vibrate(this);
+            Toast.makeText(this,
+                    getResources().getText(R.string.parametersMessage),
+                    Toast.LENGTH_SHORT).show();
+        }
     }
     public void SignIn(View view) {
         if (StringNoNull(getPassword()) && StringNoNull(getLogin()))
