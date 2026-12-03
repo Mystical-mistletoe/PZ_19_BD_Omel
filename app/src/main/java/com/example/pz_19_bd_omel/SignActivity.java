@@ -66,7 +66,7 @@ public class SignActivity extends AppCompatActivity {
         String password = sp.getString(PASSWORD, "");
         LoginTextView.setText(login);
         PasswordTextView.setText(password);
-        SignIn(LoginTextView);
+        SignIn();
     }
     private void Init() {
         TabHost tabHost = findViewById(R.id.tabHost);
@@ -105,8 +105,6 @@ public class SignActivity extends AppCompatActivity {
     private String getNewState() { return NewStateTextView.getText().toString(); }
     private int getNewAge() { return Transform.parseIntOrDefault(NewAgeTextView.getText()
             .toString(), 0); }
-
-
     private boolean StringNoNull(String text) {
         return text != null && !text.trim().isEmpty();
     }
@@ -175,6 +173,9 @@ public class SignActivity extends AppCompatActivity {
         
     }
     public void SignIn(View view) {
+        SignIn();
+    }
+    public void SignIn() {
         if (EditTextNoNullWithAnimation(LoginTextView)
                 & EditTextNoNullWithAnimation(PasswordTextView))
         {

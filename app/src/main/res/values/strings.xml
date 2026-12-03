@@ -15,5 +15,6 @@
     <string name="goSignUp">Зарегистрироваться</string>
     <string name="parametersMessage">Не все поля заполнены</string>
     <string name="UserExistMessage">Пользователь существует</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>
