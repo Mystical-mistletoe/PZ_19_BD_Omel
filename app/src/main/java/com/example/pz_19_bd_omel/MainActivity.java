@@ -27,14 +27,14 @@ import com.google.firebase.database.ValueEventListener;
 
 public class MainActivity extends AppCompatActivity {
 
-    //ListView
+
     ListView listView;
-    //контекст
+
     Context context;
     LayoutInflater layoutInflater;
-    //адаптер для отображения
+
     static UserListAdapter userListAdapter;
-    //Панель профиля пользователя
+
     FrameLayout UserPanel;
     static TextView NameTextView, StateTextView, AgeTextView;
 
@@ -49,20 +49,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void Init() {
-        //инициализируем UserPanel
         UserPanel = findViewById(R.id.userPanel);
         NameTextView = findViewById(R.id.NameTextView);
         StateTextView = findViewById(R.id.StateTextView);
         AgeTextView = findViewById(R.id.AgeTextView);
-        //получаем ListView
         listView = findViewById(R.id.listView);
-        //инициализируем контекст
         context = this;
-        //инициализируем LayoutInflater
         layoutInflater = LayoutInflater.from(context);
-        //инициализируем адаптер
         userListAdapter = new UserListAdapter();
-        //устанавливаем адаптер
         listView.setAdapter(userListAdapter);
         Button buttonOpenChat = findViewById(R.id.buttonOpenChat);
         buttonOpenChat.setOnClickListener(v -> {
@@ -80,7 +74,6 @@ public class MainActivity extends AppCompatActivity {
         usersRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
-                // Очищаем старый список (убираем "Иванов")
                 UserStaticInfo.users.clear();
 
                 for (DataSnapshot child : snapshot.getChildren()) {
@@ -88,14 +81,11 @@ public class MainActivity extends AppCompatActivity {
                     String name = child.child("name").getValue(String.class);
                     String state = child.child("state").getValue(String.class);
                     Integer age = child.child("age").getValue(Integer.class);
-
-                    // Если поля есть — добавляем
                     if (name != null && state != null && age != null) {
                         User user = new User(name, state, age, 1);
                         UserStaticInfo.users.add(user);
                     }
                 }
-                // Обновляем список на экране
                 userListAdapter.notifyDataSetChanged();
             }
 
@@ -161,19 +151,13 @@ public class MainActivity extends AppCompatActivity {
         @SuppressLint("ViewHolder")
         @Override
         public View getView(final int position, View currentView, ViewGroup parent) {
-            //пользователь из списка
             User currentUser = getItem(position);
-            //"наполняем" view разметкой "item_user"
             currentView = layoutInflater.inflate(R.layout.item_user, parent, false);
 
-            //получим NameTextView из currentView(который содержит R.layout.item_user)
             TextView nameView = currentView.findViewById(R.id.NameTextView);
-            //получим StateTextView из currentView(который содержит R.layout.item_user)
             TextView stateView = currentView.findViewById(R.id.StateTextView);
 
-            //получим StateRound из currentView(который содержит R.layout.item_user)
             FrameLayout StateRound = currentView.findViewById(R.id.StateRound);
-            //установка отображения статуса сигнала
             switch (currentUser.getStateSignal()) {
                 case 0:
                     StateRound.setBackgroundResource(R.drawable.back_offline);
@@ -186,11 +170,9 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
 
-            //устанавливаем нужный текст
             nameView.setText(currentUser.getName());
             stateView.setText(currentUser.getState());
 
-            //назначаем событие при клике
             currentView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -199,7 +181,6 @@ public class MainActivity extends AppCompatActivity {
                     UserVisibility(true);
                 }
             });
-            //возвращаем отображаемый элемент списка
             return currentView;
         }
     }
