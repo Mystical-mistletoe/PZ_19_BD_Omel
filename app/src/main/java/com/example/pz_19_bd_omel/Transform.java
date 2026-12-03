@@ -1,10 +1,14 @@
 package com.example.pz_19_bd_omel;
 
+import static com.example.pz_19_bd_omel.UserStaticInfo.LOGIN;
+import static com.example.pz_19_bd_omel.UserStaticInfo.PASSWORD;
+
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Vibrator;
 
 public class Transform {
-
+    public static final String APP_PREFERENCES = "mysettings";
     public static Boolean StringNoNull(String string){
         if (string==null)
             return false;
@@ -18,6 +22,14 @@ public class Transform {
         if (vibrator.hasVibrator()) {
             vibrator.vibrate(mills);
         }
+    }
+
+    // Метод сохранения логина и пароля
+    public static void saveUser(SharedPreferences sp, String login, String password) {
+        SharedPreferences.Editor e = sp.edit();
+        e.putString(LOGIN, login);
+        e.putString(PASSWORD, password);
+        e.apply();
     }
     public static int parseIntOrDefault(String whatParse, int defaultValue) {
         int parse;

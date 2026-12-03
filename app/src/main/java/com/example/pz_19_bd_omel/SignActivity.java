@@ -1,12 +1,15 @@
 package com.example.pz_19_bd_omel;
 
+import static com.example.pz_19_bd_omel.Transform.APP_PREFERENCES;
 import static com.example.pz_19_bd_omel.Transform.StringNoNull;
 import static com.example.pz_19_bd_omel.Transform.Vibrate;
+import static com.example.pz_19_bd_omel.UserStaticInfo.LOGIN;
 import static com.example.pz_19_bd_omel.UserStaticInfo.PASSWORD;
 import static com.example.pz_19_bd_omel.UserStaticInfo.PROFILE_ID;
 import static com.example.pz_19_bd_omel.UserStaticInfo.USERS_SIGN_IN_INFO;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Vibrator;
 import android.view.View;
@@ -50,6 +53,16 @@ public class SignActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign);
         Init();
+
+        CheckSignInInfo();
+    }
+    // Метод проверки сохраненных данных
+    private void CheckSignInInfo() {
+        SharedPreferences sp = getSharedPreferences(APP_PREFERENCES, Context.MODE_PRIVATE);
+        String login = sp.getString(LOGIN, "");
+        String password = sp.getString(PASSWORD, "");
+        LoginTextView.setText(login);
+        PasswordTextView.setText(password);
     }
     private void Init() {
         TabHost tabHost = findViewById(R.id.tabHost);

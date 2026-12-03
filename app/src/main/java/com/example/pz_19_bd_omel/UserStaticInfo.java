@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserStaticInfo {
+    public final static String LOGIN = "login";
     public final static String USERS_SIGN_IN_INFO = "UsersSignInInfo";
     public final static String USERS_PROFILE_INFO = "UsersProfileInfo";
     public final static String PASSWORD = "password";
