@@ -11,6 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -56,6 +57,11 @@ public class MainActivity extends AppCompatActivity {
         userListAdapter = new UserListAdapter();
         //устанавливаем адаптер
         listView.setAdapter(userListAdapter);
+        Button buttonOpenChat = findViewById(R.id.buttonOpenChat);
+        buttonOpenChat.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ChatActivity.class);
+            startActivity(intent);
+        });
     }
 
     public void BackToList(View view) {

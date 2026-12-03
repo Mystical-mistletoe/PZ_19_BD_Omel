@@ -56,7 +56,7 @@ public class SignActivity extends AppCompatActivity {
         setContentView(R.layout.activity_sign);
         Init();
 
-        CheckSignInInfo();
+        //CheckSignInInfo();
     }
     // Метод проверки сохраненных данных
     private void CheckSignInInfo() {

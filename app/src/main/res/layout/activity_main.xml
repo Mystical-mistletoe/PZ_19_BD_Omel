@@ -57,6 +57,14 @@
                 android:layout_height="wrap_content"
                 style="@style/BaseContainer" />
         </LinearLayout>
+        <Button
+            android:id="@+id/buttonOpenChat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:text="Открыть чат"
+            android:backgroundTint="@color/colorSmoke" />
     </FrameLayout>
 
 </FrameLayout>
